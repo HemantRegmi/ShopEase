@@ -166,20 +166,51 @@ function insertSampleData($conn) {
         $stmt->execute($category);
     }
 
-    // Insert sample products
+    // Insert sample products (32 items)
     $products = [
-        ['iPhone 15 Pro', 'Latest iPhone with advanced camera system and A17 Pro chip', 999.99, 1099.99, 1, 'assets/images/products/iphone15.jpg', 50, 'IPH15PRO', 1],
-        ['Samsung Galaxy S24', 'Premium Android smartphone with AI features', 899.99, 999.99, 1, 'assets/images/products/galaxy-s24.jpg', 45, 'SAMS24', 1],
-        ['MacBook Air M2', 'Lightweight laptop with powerful M2 chip', 1199.99, 1299.99, 1, 'assets/images/products/macbook-air.jpg', 30, 'MBAIRM2', 1],
-        ['Nike Air Max 270', 'Comfortable running shoes with Air Max technology', 129.99, 149.99, 2, 'assets/images/products/nike-airmax.jpg', 100, 'NIKE270', 0],
-        ['Adidas Ultraboost', 'Premium running shoes with Boost technology', 179.99, 199.99, 2, 'assets/images/products/adidas-ultraboost.jpg', 75, 'ADIDASUB', 0],
-        ['Levi\'s 501 Jeans', 'Classic straight-fit jeans', 59.99, 79.99, 2, 'assets/images/products/levis-501.jpg', 200, 'LEVIS501', 0],
-        ['Coffee Maker', 'Programmable coffee maker with thermal carafe', 89.99, 119.99, 3, 'assets/images/products/coffee-maker.jpg', 60, 'COFFEE01', 0],
-        ['Garden Tool Set', 'Complete set of essential garden tools', 49.99, 69.99, 3, 'assets/images/products/garden-tools.jpg', 80, 'GARDEN01', 0],
-        ['Yoga Mat', 'Non-slip yoga mat for home workouts', 29.99, 39.99, 4, 'assets/images/products/yoga-mat.jpg', 150, 'YOGA01', 0],
-        ['Basketball', 'Official size basketball for indoor/outdoor use', 24.99, 34.99, 4, 'assets/images/products/basketball.jpg', 100, 'BASKET01', 0],
-        ['The Great Gatsby', 'Classic novel by F. Scott Fitzgerald', 12.99, 15.99, 5, 'assets/images/products/gatsby.jpg', 200, 'BOOK001', 0],
-        ['Chess Set', 'Wooden chess set with board', 34.99, 44.99, 6, 'assets/images/products/chess-set.jpg', 50, 'CHESS01', 0]
+        // Electronics (category_id = 1) – 8 items
+        ['Smartphone Alpha', 'High-performance smartphone with dual cameras', 699.99, 749.99, 1, 'assets/images/products/smartphone-1.jpg', 60, 'ELEC-SP-ALPHA', 1],
+        ['Smartphone Beta', 'Sleek design with long-lasting battery', 649.99, 699.99, 1, 'assets/images/products/smartphone-2.jpg', 55, 'ELEC-SP-BETA', 0],
+        ['Laptop Breeze 14"', 'Lightweight 14-inch laptop for work and study', 999.99, 1099.99, 1, 'assets/images/products/laptop-1.jpg', 40, 'ELEC-LAP-BRZ14', 1],
+        ['Laptop Storm 15"', 'Powerful 15-inch laptop with discrete graphics', 1299.99, 1399.99, 1, 'assets/images/products/laptop-2.jpg', 35, 'ELEC-LAP-STM15', 0],
+        ['Smartwatch Pro', 'Fitness tracking and notifications on the go', 249.99, 299.99, 1, 'assets/images/products/smartwatch-1.jpg', 120, 'ELEC-SW-PRO', 0],
+        ['Smartwatch Lite', 'Affordable smartwatch with essential features', 149.99, 179.99, 1, 'assets/images/products/smartwatch-2.jpg', 150, 'ELEC-SW-LITE', 0],
+        ['Wireless Headphones X', 'Noise-cancelling over-ear headphones', 199.99, 229.99, 1, 'assets/images/products/headphones-1.jpg', 90, 'ELEC-HP-X', 0],
+        ['Wireless Earbuds S', 'Compact true wireless earbuds with case', 99.99, 129.99, 1, 'assets/images/products/headphones-2.jpg', 140, 'ELEC-EB-S', 0],
+
+        // Fashion (category_id = 2) – 8 items
+        ['Men\'s Denim Jacket', 'Classic denim jacket for everyday wear', 79.99, 99.99, 2, 'assets/images/products/jacket-1.jpg', 70, 'FASH-JKT-MDEN', 0],
+        ['Women\'s Leather Jacket', 'Stylish faux leather jacket', 109.99, 129.99, 2, 'assets/images/products/jacket-2.jpg', 50, 'FASH-JKT-WLEA', 0],
+        ['Slim Fit Jeans', 'Comfortable slim fit jeans', 49.99, 69.99, 2, 'assets/images/products/jeans-1.jpg', 200, 'FASH-JNS-SLIM', 0],
+        ['Regular Fit Jeans', 'Classic regular fit jeans', 44.99, 59.99, 2, 'assets/images/products/jeans-2.jpg', 220, 'FASH-JNS-REG', 0],
+        ['Graphic T-Shirt', 'Soft cotton tee with modern graphic', 19.99, 24.99, 2, 'assets/images/products/tshirt-1.jpg', 300, 'FASH-TS-GRAPH', 0],
+        ['Basic T-Shirt', 'Breathable everyday t-shirt', 14.99, 19.99, 2, 'assets/images/products/tshirt-2.jpg', 320, 'FASH-TS-BASIC', 0],
+        ['Running Shoes', 'Lightweight running shoes for daily training', 89.99, 109.99, 2, 'assets/images/products/shoes-1.jpg', 150, 'FASH-SHO-RUN', 0],
+        ['Summer Dress', 'Flowy summer dress with floral print', 39.99, 49.99, 2, 'assets/images/products/dress-1.jpg', 110, 'FASH-DRS-SUM', 0],
+
+        // Home & Garden (category_id = 3) – 8 items
+        ['Dining Chair', 'Modern dining chair with cushioned seat', 59.99, 79.99, 3, 'assets/images/products/chair-1.jpg', 100, 'HOME-CHR-DINE', 0],
+        ['Office Chair', 'Ergonomic office chair with lumbar support', 129.99, 159.99, 3, 'assets/images/products/chair-2.jpg', 80, 'HOME-CHR-OFF', 0],
+        ['Coffee Table', 'Wooden coffee table with storage shelf', 149.99, 179.99, 3, 'assets/images/products/table-1.jpg', 50, 'HOME-TBL-COFF', 0],
+        ['Dining Table', 'Spacious dining table for six', 299.99, 349.99, 3, 'assets/images/products/table-2.jpg', 40, 'HOME-TBL-DINE', 0],
+        ['Desk Lamp', 'Adjustable LED desk lamp', 29.99, 39.99, 3, 'assets/images/products/lamp-1.jpg', 180, 'HOME-LMP-DESK', 0],
+        ['Floor Lamp', 'Tall floor lamp with fabric shade', 69.99, 89.99, 3, 'assets/images/products/lamp-2.jpg', 120, 'HOME-LMP-FLR', 0],
+        ['Indoor Plant', 'Low-maintenance indoor plant', 24.99, 29.99, 3, 'assets/images/products/plant-1.jpg', 140, 'HOME-PLT-IND', 0],
+        ['Ceramic Vase', 'Decorative ceramic vase', 17.99, 22.99, 3, 'assets/images/products/vase-1.jpg', 130, 'HOME-VAS-CER', 0],
+
+        // Sports (category_id = 4) – 3 items
+        ['Basketball Pro', 'Durable outdoor/indoor basketball', 29.99, 39.99, 4, 'assets/images/products/basketball-1.jpg', 140, 'SPRT-BSK-PRO', 0],
+        ['Football Match', 'Official size football', 24.99, 34.99, 4, 'assets/images/products/football-1.jpg', 150, 'SPRT-FB-MATCH', 0],
+        ['Tennis Racket', 'Lightweight tennis racket for beginners', 59.99, 79.99, 4, 'assets/images/products/tennis-1.jpg', 90, 'SPRT-TEN-RKT', 0],
+
+        // Books (category_id = 5) – 3 items
+        ['Mystery Novel Vol. 1', 'A gripping mystery to keep you hooked', 9.99, 12.99, 5, 'assets/images/products/book-1.jpg', 220, 'BOOK-MYS-01', 0],
+        ['Science Fiction Saga', 'Epic sci-fi adventure across galaxies', 11.99, 14.99, 5, 'assets/images/products/book-2.jpg', 210, 'BOOK-SF-01', 0],
+        ['The Great Gatsby', 'Classic novel by F. Scott Fitzgerald', 12.99, 15.99, 5, 'assets/images/products/gatsby.jpg', 200, 'BOOK-GAT-01', 0],
+
+        // Toys & Games (category_id = 6) – 2 items
+        ['Chess Set', 'Wooden chess set with board', 34.99, 44.99, 6, 'assets/images/products/chess-set.jpg', 70, 'TOY-CHESS-SET', 0],
+        ['Outdoor Tent', '2-person camping tent for weekend trips', 89.99, 109.99, 6, 'assets/images/products/tent-1.jpg', 35, 'TOY-TENT-2P', 0]
     ];
 
     $stmt = $conn->prepare("INSERT INTO products (name, description, price, old_price, category_id, image, stock_quantity, sku, featured) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
